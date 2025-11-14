@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tienda Jarquin Miranda</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#2e7d32" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🛍️ Tienda Jarquin Miranda</div>
+  <div class="actions">
+    <button id="installBtn" class="btn small" style="display:none">📲 Instalar</button>
+    <button id="adminBtn" class="btn small">🔑 Administrar</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Tienda Jarquin Miranda</h1>
+  <p>Encuentra artículos, útiles y regalos.</p>
+</section>
+
+<div class="controls">
+  <input id="searchInput" placeholder="Buscar por nombre o descripción..." />
+  <select id="categoryFilter"><option value="">Todas las categorías</option></select>
+  <input id="minPrice" type="number" placeholder="Precio min" />
+  <input id="maxPrice" type="number" placeholder="Precio max" />
+  <select id="sortBy">
+    <option value="">Ordenar</option>
+    <option value="price_asc">Precio: menor a mayor</option>
+    <option value="price_desc">Precio: mayor a menor</option>
+    <option value="name_asc">Nombre A→Z</option>
+  </select>
+</div>
+
+<main id="articulos" class="grid"></main>
+
+<div class="pagination" id="pagination"></div>
+
+<footer class="footer">
+  <p>© 2025 Tienda Jarquin Miranda</p>
+</footer>
+
+<!-- Admin overlay -->
+<div id="adminOverlay" class="overlay hidden">
+  <div class="panel">
+    <button id="closeAdmin" class="close">×</button>
+    <h3>Administración</h3>
+
+    <div id="loginBox">
+      <p>Introduce la contraseña:</p>
+      <input id="adminPassword" type="password" placeholder="Contraseña" />
+      <button id="loginBtn" class="btn primary">Entrar</button>
+      <p class="hint">Contraseña por defecto: <code>admin1983</code></p>
+    </div>
+
+    <div id="panelBox" class="hidden">
+      <form id="itemForm" enctype="multipart/form-data">
+        <input type="hidden" id="itemId" value="" />
+        <label>Nombre del artículo</label><input id="name" required />
+        <label>Categoría</label><input id="category" placeholder="Ej: Papelería" />
+        <label>Precio</label><input id="price" required pattern="\d+(\.\d(1, 2))?" />
+        <label>Imagen (subir archivo)</label><input id="imageFile" type="file" accept="image/*" />
+        <div id="uploadPreview" class="previewWrap"><img id="previewImg" src="" style="display:none" /></div>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Guardar</button>
+          <button type="button" id="cancelBtn" class="btn">Cancelar</button>
+          <button type="button" id="deleteBtn" class="btn danger" style="display:none">Eliminar</button>
+        </div>
+      </form>
+
+      <h4>Artículos</h4>
+      <div id="adminList" class="adminList"></div>
+      <button id="logoutBtn" class="btn">Cerrar sesión</button>
+    </div>
+  </div>
+</div>
+
+<script>const API_URL="https://script.google.com/macros/s/AKfycbx8h6fQs12YHN1cPMC5ZSFs-8iy3gYpc85qtgVVtofti_sGenlTEu09rHJpcra_EB0C/exec";</script>
+<script src="script.js"></script>
+</body>
+</html>
